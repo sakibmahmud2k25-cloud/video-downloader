@@ -1,0 +1,1186 @@
+```html
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapVault BD - ইউনিভার্সাল লিংক ডাউনলোডার</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Bengali & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Bengali"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070711;
+            color: #f3f4f6;
+            font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Ambient Background Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.32;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 340px; height: 340px;
+            background: #9333ea;
+            top: -80px; left: -60px;
+        }
+        .orb-2 {
+            width: 320px; height: 320px;
+            background: #06b6d4;
+            bottom: -70px; right: -50px;
+            animation-delay: -5s;
+        }
+        .orb-3 {
+            width: 240px; height: 240px;
+            background: #ec4899;
+            top: 42%; left: 52%;
+            transform: translate(-50%, -50%);
+            opacity: 0.16;
+            animation-delay: -9s;
+        }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 24px) scale(1.1); }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(18, 18, 34, 0.76);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Primary Gradient Button */
+        .btn-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #06b6d4 100%);
+            background-size: 200% 200%;
+            transition: all 0.25s ease;
+        }
+        .btn-gradient:hover {
+            background-position: right center;
+            box-shadow: 0 0 24px rgba(236, 72, 153, 0.42);
+        }
+
+        /* Scanning Laser */
+        .scan-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #22d3ee, #ec4899, transparent);
+            box-shadow: 0 0 14px #22d3ee;
+            animation: scanMove 1.3s ease-in-out infinite;
+        }
+        @keyframes scanMove {
+            0% { top: 0%; opacity: 0.25; }
+            50% { top: 96%; opacity: 1; }
+            100% { top: 0%; opacity: 0.25; }
+        }
+
+        /* Custom Toggle Switch */
+        .switch-input:checked + .switch-track {
+            background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+        }
+        .switch-input:checked + .switch-track .switch-thumb {
+            transform: translateX(22px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+        ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.45); border-radius: 999px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500/40 selection:text-white pb-12">
+
+    <!-- Ambient Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Header -->
+    <header class="w-full max-w-3xl mx-auto px-4 pt-6 pb-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl btn-gradient flex items-center justify-center shadow-lg shadow-purple-500/30 shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-cyan-200 to-pink-300 bg-clip-text text-transparent">
+                    SnapVault BD
+                </h1>
+                <p class="text-[11px] sm:text-xs text-gray-400">ইউনিভার্সাল HD ভিডিও ও ইমেজ ডাউনলোডার</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="openHistoryBtn" type="button" class="px-3.5 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs sm:text-sm font-medium text-gray-200 flex items-center gap-2 transition-all active:scale-95">
+                <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="hidden sm:inline">হিস্ট্রি</span>
+                <span id="historyBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-purple-500/30 text-purple-200 font-semibold">0</span>
+            </button>
+
+            <button id="openSettingsBtn" type="button" class="px-3.5 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs sm:text-sm font-medium text-gray-200 flex items-center gap-2 transition-all active:scale-95">
+                <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span class="hidden sm:inline">সেটিংস</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-3xl mx-auto px-4 space-y-5">
+
+        <!-- Status Banner -->
+        <div id="modeBanner" class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 border-cyan-500/20 bg-cyan-950/20">
+            <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <p id="modeBannerText" class="text-xs sm:text-sm text-cyan-100/90 leading-relaxed">
+                    <span class="font-semibold text-cyan-300">Demo Mode চালু আছে:</span> এখনই যেকোনো টেস্ট লিংকে ক্লিক করে প্রিভিউ, পারমিশন ও ফাইল সেভ ফ্লো পরীক্ষা করতে পারবেন। আসল সার্ভার ব্যবহার করতে সেটিংসে Custom API URL যুক্ত করুন।
+                </p>
+            </div>
+        </div>
+
+        <!-- URL Input Card -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base sm:text-lg font-semibold text-white">লিংক পেস্ট করুন অথবা টেস্ট চিপ সিলেক্ট করুন</h2>
+                <span id="detectedPlatformBadge" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"></span>
+            </div>
+
+            <!-- Input Row -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative flex-1 flex items-center bg-[#0c0c1b] border border-white/10 rounded-2xl px-2 py-1 focus-within:border-cyan-400/70 focus-within:ring-2 focus-within:ring-cyan-500/20 transition-all">
+                    <input
+                        id="urlInput"
+                        type="url"
+                        placeholder="YouTube, Facebook, TikTok বা Pinterest লিংক দিন..."
+                        class="w-full bg-transparent text-white placeholder-gray-500 px-2.5 py-2.5 text-sm outline-none"
+                        autocomplete="off"
+                    />
+                    <button id="clearBtn" type="button" title="মুছে ফেলুন" class="hidden p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    <button id="pasteBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition-all active:scale-95">
+                        <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                        পেস্ট
+                    </button>
+                </div>
+                <button id="analyzeBtn" type="button" class="px-5 py-3 rounded-2xl btn-gradient text-white text-sm font-semibold shrink-0 flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                    বিশ্লেষণ করুন
+                </button>
+            </div>
+
+            <!-- Quick Test Chips -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="text-xs text-gray-400">টেস্ট লিংক:</span>
+                <button type="button" data-sample="youtube" class="sample-chip text-xs px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-200 border border-red-500/30 transition-all active:scale-95">
+                    YouTube
+                </button>
+                <button type="button" data-sample="facebook" class="sample-chip text-xs px-3 py-1.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-500/30 transition-all active:scale-95">
+                    Facebook
+                </button>
+                <button type="button" data-sample="tiktok" class="sample-chip text-xs px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-500/30 transition-all active:scale-95">
+                    TikTok
+                </button>
+                <button type="button" data-sample="pinterest" class="sample-chip text-xs px-3 py-1.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-200 border border-pink-500/30 transition-all active:scale-95">
+                    Pinterest
+                </button>
+            </div>
+        </section>
+
+        <!-- Scanning Loader -->
+        <section id="scanningCard" class="hidden glass-card rounded-3xl p-6 relative overflow-hidden">
+            <div class="scan-line"></div>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div class="w-full sm:w-44 h-28 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-cyan-400 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                    </svg>
+                </div>
+                <div class="flex-1 w-full space-y-2.5 text-center sm:text-left">
+                    <p id="scanningText" class="text-sm font-medium text-cyan-300">লিংক বিশ্লেষণ করা হচ্ছে...</p>
+                    <div class="h-3.5 bg-white/10 rounded-full w-3/4 mx-auto sm:mx-0 animate-pulse"></div>
+                    <div class="h-3 bg-white/5 rounded-full w-1/2 mx-auto sm:mx-0 animate-pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview & Download Card -->
+        <section id="previewCard" class="hidden glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row gap-5">
+                <!-- Media Preview Box -->
+                <div class="relative w-full sm:w-64 h-44 rounded-2xl overflow-hidden shrink-0 border border-white/10 bg-black/70">
+                    <img id="previewThumb" src="https://placehold.co/480x270/1e1b4b/e0e7ff?text=HD+Preview" alt="Media Thumbnail" class="w-full h-full object-cover" />
+                    <iframe id="previewVideoFrame" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+                    <span id="previewPlatformTag" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/75 text-white border border-white/15 pointer-events-none">YouTube</span>
+                    <span id="previewDuration" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-medium bg-black/75 text-gray-200 pointer-events-none">03:45</span>
+
+                    <button id="togglePlayerBtn" type="button" class="hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-md transition-all active:scale-95">
+                        থাম্বনেইল
+                    </button>
+                </div>
+
+                <!-- Title & Quality Selector -->
+                <div class="flex-1 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 id="previewTitle" class="text-base sm:text-lg font-semibold text-white leading-snug line-clamp-2">
+                                ভিডিও টাইটেল
+                            </h3>
+                            <button id="copyTitleBtn" type="button" title="টাইটেল কপি করুন" class="shrink-0 p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 hover:text-cyan-300 border border-white/10 transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="previewSubtitle" class="text-xs text-gray-400">রেডি টু ডাউনলোড</p>
+                    </div>
+
+                    <!-- Download Options Panel -->
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                        <p class="text-xs text-cyan-300 font-semibold">রেজুলেশন নির্বাচন করুন (Quality Options):</p>
+                        <div id="qualityContainer" class="flex flex-wrap gap-2">
+                            <!-- Quality buttons injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description & Hashtags -->
+            <div class="space-y-3">
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-cyan-300">ডেসক্রিপশন (Description)</span>
+                        <button id="copyDescBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 border border-white/10 transition-all">
+                            কপি
+                        </button>
+                    </div>
+                    <p id="previewDescription" class="text-xs sm:text-sm text-gray-300 leading-relaxed max-h-24 overflow-y-auto pr-1"></p>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-pink-300"># হ্যাশট্যাগসমূহ (Hashtags)</span>
+                        <button id="copyHashtagsBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 border border-white/10 transition-all">
+                            সব কপি
+                        </button>
+                    </div>
+                    <div id="previewHashtags" class="flex flex-wrap gap-1.5">
+                        <!-- Clickable hashtag pills injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div id="progressContainer" class="hidden space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span id="progressStatus" class="text-cyan-300 font-medium">প্রস্তুত হচ্ছে...</span>
+                    <span id="progressPercent" class="text-white font-semibold">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full w-0 rounded-full btn-gradient transition-all duration-150"></div>
+                </div>
+            </div>
+
+            <!-- Primary Download Button -->
+            <button id="downloadBtn" type="button" class="w-full py-3.5 rounded-2xl btn-gradient text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl active:scale-[0.99] transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                <span id="downloadBtnText">ডাউনলোড করুন (4K)</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Permission Modal -->
+    <div id="permissionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-5 border border-cyan-500/30">
+            <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-base sm:text-lg font-semibold text-white">গ্যালারিতে সেভ করার অনুমতি</h3>
+                    <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+                        আপনি কি নিচের ফাইলটি আপনার ডিভাইসের গ্যালারি বা ডাউনলোড ফোল্ডারে সেভ করার অনুমতি দিচ্ছেন?
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-gray-400 shrink-0">ফাইলের নাম:</span>
+                    <span id="modalFileName" class="text-white font-medium truncate">video.mp4</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-gray-400 shrink-0">প্ল্যাটফর্ম:</span>
+                    <span id="modalPlatform" class="text-cyan-300 font-semibold">YouTube</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-gray-400 shrink-0">কোয়ালিটি:</span>
+                    <span id="modalQuality" class="text-pink-300 font-semibold">4K</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="cancelPermissionBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-gray-200 text-sm font-medium transition-all">
+                    বাতিল করুন
+                </button>
+                <button id="confirmPermissionBtn" type="button" class="flex-1 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold shadow-lg transition-all active:scale-95">
+                    অনুমতি দিন ও সেভ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-5 border border-white/15 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-white">সেটিংস (Settings)</h3>
+                <button id="closeSettingsBtn" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Auto-Detect on Paste -->
+            <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 cursor-pointer">
+                <div>
+                    <p class="text-sm font-semibold text-white">Auto-Detect on Paste</p>
+                    <p class="text-xs text-gray-400 mt-0.5">লিংক পেস্ট করার সাথে সাথেই অটোমেটিক স্ক্যান ও প্রিভিউ চালু হবে</p>
+                </div>
+                <div class="relative shrink-0">
+                    <input id="autoDetectToggle" type="checkbox" class="sr-only switch-input" />
+                    <div class="switch-track w-12 h-6 bg-gray-700 rounded-full p-0.5 transition-colors">
+                        <div class="switch-thumb w-5 h-5 bg-white rounded-full shadow-md transition-transform"></div>
+                    </div>
+                </div>
+            </label>
+
+            <!-- Demo / Test Mode -->
+            <label class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 cursor-pointer">
+                <div>
+                    <p class="text-sm font-semibold text-white">Demo / Test Mode</p>
+                    <p class="text-xs text-gray-400 mt-0.5">চালু থাকলে সার্ভার ছাড়াই প্রগ্রেস বার ও স্যাম্পল ফাইল সেভ কাজ করবে</p>
+                </div>
+                <div class="relative shrink-0">
+                    <input id="demoModeToggle" type="checkbox" class="sr-only switch-input" />
+                    <div class="switch-track w-12 h-6 bg-gray-700 rounded-full p-0.5 transition-colors">
+                        <div class="switch-thumb w-5 h-5 bg-white rounded-full shadow-md transition-transform"></div>
+                    </div>
+                </div>
+            </label>
+
+            <!-- Custom API Settings -->
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                <div>
+                    <p class="text-sm font-semibold text-white">Custom API Endpoint</p>
+                    <p class="text-xs text-gray-400 mt-0.5">Demo Mode বন্ধ করে আপনার ব্যাকএন্ড API URL যুক্ত করুন</p>
+                </div>
+                <div class="space-y-1.5">
+                    <label for="apiEndpointInput" class="block text-xs text-cyan-300 font-medium">API Endpoint URL</label>
+                    <input id="apiEndpointInput" type="text" placeholder="/api/download" class="w-full bg-[#0b0b18] text-white placeholder-gray-500 text-sm border border-white/15 rounded-xl px-3.5 py-2.5 outline-none focus:border-cyan-400" />
+                </div>
+                <div class="space-y-1.5">
+                    <label for="apiKeyInput" class="block text-xs text-pink-300 font-medium">API Key / Bearer Token (ঐচ্ছিক)</label>
+                    <input id="apiKeyInput" type="password" placeholder="আপনার API Key লিখুন" class="w-full bg-[#0b0b18] text-white placeholder-gray-500 text-sm border border-white/15 rounded-xl px-3.5 py-2.5 outline-none focus:border-pink-400" />
+                </div>
+            </div>
+
+            <button id="saveSettingsBtn" type="button" class="w-full py-3 rounded-2xl btn-gradient text-white text-sm font-semibold shadow-lg transition-all active:scale-95">
+                সেটিংস সেভ করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- History Drawer -->
+    <div id="historyOverlay" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end">
+        <aside class="glass-card w-full max-w-md h-full p-5 flex flex-col border-l border-white/15">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                    <h3 class="text-lg font-semibold text-white">ডাউনলোড হিস্ট্রি</h3>
+                    <p class="text-xs text-gray-400">আপনার সংরক্ষিত ডাউনলোড তালিকা</p>
+                </div>
+                <button id="closeHistoryBtn" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="historyList" class="flex-1 overflow-y-auto py-4 space-y-3">
+                <!-- History items injected by JS -->
+            </div>
+
+            <div class="pt-3 border-t border-white/10">
+                <button id="clearHistoryBtn" type="button" class="w-full py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-semibold border border-red-500/30 transition-all">
+                    সব হিস্ট্রি মুছে ফেলুন
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div class="glass-card px-4 py-2.5 rounded-2xl border border-white/15 flex items-center gap-2 text-xs sm:text-sm text-white shadow-2xl max-w-[90vw]">
+            <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+            <span id="toastText">মেসেজ</span>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const STORAGE_SETTINGS = 'snapvault_bd_settings_v2';
+            const STORAGE_HISTORY = 'snapvault_bd_history_v2';
+            const QUALITIES = ['4K', '1080p', '720p', 'MP3'];
+
+            const PLATFORM_DATA = {
+                youtube: {
+                    name: 'YouTube',
+                    badgeClass: 'bg-red-500/20 text-red-300 border border-red-500/40',
+                    sampleUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    thumb: 'https://placehold.co/480x270/450a0a/fecaca?text=YouTube+4K+Preview',
+                    title: 'বাংলা ট্রাভেল ভ্লগ ও সিনেম্যাটিক ড্রোন শট (4K)',
+                    description: 'অসাধারণ প্রাকৃতিক দৃশ্য এবং সিনেম্যাটিক ড্রোন শট নিয়ে আমাদের নতুন 4K ভিডিও। আপনি সরাসরি এখান থেকেই প্লে অথবা হাই-রেজুলেশনে ডাউনলোড করতে পারবেন।',
+                    hashtags: ['#YouTube4K', '#TravelVlog', '#Bangladesh', '#Cinematic', '#HDVideo'],
+                    duration: '04:18'
+                },
+                facebook: {
+                    name: 'Facebook',
+                    badgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-500/40',
+                    sampleUrl: 'https://www.facebook.com/watch/?v=1234567890',
+                    thumb: 'https://placehold.co/480x270/172554/bfdbfe?text=Facebook+HD+Reel',
+                    title: 'ফেসবুক রিলস — হাই কোয়ালিটি ক্লিপ',
+                    description: 'ফেসবুকের জনপ্রিয় শর্ট রিলস ক্লিপ। একদম ক্লিয়ার অডিও এবং ফুল HD রেজুলেশনে ডিভাইসে সেভ করার জন্য প্রস্তুত।',
+                    hashtags: ['#FacebookReels', '#ViralVideo', '#Bengali', '#HDDownload'],
+                    duration: '00:54'
+                },
+                tiktok: {
+                    name: 'TikTok',
+                    badgeClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40',
+                    sampleUrl: 'https://www.tiktok.com/@creator/video/71234567890',
+                    thumb: 'https://placehold.co/480x270/083344/a5f3fc?text=TikTok+No+Watermark',
+                    title: 'ট্রেন্ডিং টিকটক ভিডিও (ওয়াটারমার্ক ছাড়া)',
+                    description: 'টিকটকের লেটেস্ট ট্রেন্ডিং সাউন্ড ও ক্রিয়েটিভ এডিটিং ক্লিপ। কোনো ওয়াটারমার্ক ছাড়াই সর্বোচ্চ কোয়ালিটিতে সেভ করুন।',
+                    hashtags: ['#TikTok', '#NoWatermark', '#ForYou', '#TrendingBD'],
+                    duration: '00:32'
+                },
+                pinterest: {
+                    name: 'Pinterest',
+                    badgeClass: 'bg-pink-500/20 text-pink-300 border border-pink-500/40',
+                    sampleUrl: 'https://www.pinterest.com/pin/9876543210/',
+                    thumb: 'https://placehold.co/480x270/500724/fbcfe8?text=Pinterest+Original+HD',
+                    title: 'অ্যাস্থেটিক ওয়ালপেপার ও ডিজাইন আইডিয়া',
+                    description: 'পিন্টারেস্ট থেকে সংগৃহীত প্রিমিয়াম অ্যাস্থেটিক ডার্ক ওয়ালপেপার ও মিনিমাল ডিজাইন কালেকশন।',
+                    hashtags: ['#Pinterest', '#Aesthetic', '#WallpaperHD', '#Minimal'],
+                    duration: 'IMAGE'
+                }
+            };
+
+            const defaultSettings = {
+                autoDetectOnPaste: true,
+                demoMode: true,
+                apiEndpoint: '',
+                apiKey: ''
+            };
+
+            let settings = { ...defaultSettings };
+            let currentMedia = null;
+            let selectedQuality = '4K';
+            let isShowingPlayer = false;
+            let isDownloading = false;
+            let scanTimer = null;
+            let toastTimer = null;
+
+            // DOM Elements
+            const el = {
+                urlInput: document.getElementById('urlInput'),
+                clearBtn: document.getElementById('clearBtn'),
+                pasteBtn: document.getElementById('pasteBtn'),
+                analyzeBtn: document.getElementById('analyzeBtn'),
+                detectedBadge: document.getElementById('detectedPlatformBadge'),
+                scanningCard: document.getElementById('scanningCard'),
+                scanningText: document.getElementById('scanningText'),
+                previewCard: document.getElementById('previewCard'),
+                previewThumb: document.getElementById('previewThumb'),
+                previewVideoFrame: document.getElementById('previewVideoFrame'),
+                previewPlatformTag: document.getElementById('previewPlatformTag'),
+                previewDuration: document.getElementById('previewDuration'),
+                togglePlayerBtn: document.getElementById('togglePlayerBtn'),
+                previewTitle: document.getElementById('previewTitle'),
+                previewSubtitle: document.getElementById('previewSubtitle'),
+                previewDescription: document.getElementById('previewDescription'),
+                previewHashtags: document.getElementById('previewHashtags'),
+                qualityContainer: document.getElementById('qualityContainer'),
+                progressContainer: document.getElementById('progressContainer'),
+                progressStatus: document.getElementById('progressStatus'),
+                progressPercent: document.getElementById('progressPercent'),
+                progressBar: document.getElementById('progressBar'),
+                downloadBtn: document.getElementById('downloadBtn'),
+                downloadBtnText: document.getElementById('downloadBtnText'),
+                copyTitleBtn: document.getElementById('copyTitleBtn'),
+                copyDescBtn: document.getElementById('copyDescBtn'),
+                copyHashtagsBtn: document.getElementById('copyHashtagsBtn'),
+                modeBannerText: document.getElementById('modeBannerText'),
+                // Permission Modal
+                permissionModal: document.getElementById('permissionModal'),
+                modalFileName: document.getElementById('modalFileName'),
+                modalPlatform: document.getElementById('modalPlatform'),
+                modalQuality: document.getElementById('modalQuality'),
+                cancelPermissionBtn: document.getElementById('cancelPermissionBtn'),
+                confirmPermissionBtn: document.getElementById('confirmPermissionBtn'),
+                // Settings Modal
+                openSettingsBtn: document.getElementById('openSettingsBtn'),
+                closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+                settingsModal: document.getElementById('settingsModal'),
+                autoDetectToggle: document.getElementById('autoDetectToggle'),
+                demoModeToggle: document.getElementById('demoModeToggle'),
+                apiEndpointInput: document.getElementById('apiEndpointInput'),
+                apiKeyInput: document.getElementById('apiKeyInput'),
+                saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+                // History Drawer
+                openHistoryBtn: document.getElementById('openHistoryBtn'),
+                closeHistoryBtn: document.getElementById('closeHistoryBtn'),
+                historyOverlay: document.getElementById('historyOverlay'),
+                historyList: document.getElementById('historyList'),
+                historyBadge: document.getElementById('historyBadge'),
+                clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+                // Toast
+                toast: document.getElementById('toast'),
+                toastDot: document.getElementById('toastDot'),
+                toastText: document.getElementById('toastText')
+            };
+
+            // Toast Helper
+            function showToast(message, type = 'info') {
+                clearTimeout(toastTimer);
+                el.toastText.textContent = message;
+                el.toastDot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (
+                    type === 'success' ? 'bg-emerald-400' :
+                    type === 'warn' ? 'bg-amber-400' :
+                    type === 'error' ? 'bg-red-400' : 'bg-cyan-400'
+                );
+                el.toast.classList.remove('opacity-0', '-translate-y-3');
+                el.toast.classList.add('opacity-100', 'translate-y-0');
+
+                toastTimer = setTimeout(() => {
+                    el.toast.classList.remove('opacity-100', 'translate-y-0');
+                    el.toast.classList.add('opacity-0', '-translate-y-3');
+                }, 2800);
+            }
+
+            // Copy Helper
+            function copyText(text, successMsg) {
+                if (!text) return;
+                const fallbackCopy = () => {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast(successMsg, 'success');
+                    } catch {
+                        showToast('কপি করা সম্ভব হয়নি।', 'warn');
+                    }
+                    document.body.removeChild(ta);
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(successMsg, 'success'))
+                        .catch(fallbackCopy);
+                } else {
+                    fallbackCopy();
+                }
+            }
+
+            // Platform Detection
+            function detectPlatform(rawUrl) {
+                const url = (rawUrl || '').toLowerCase();
+                if (url.includes('youtube.com') || url.includes('youtu.be')) return 'youtube';
+                if (url.includes('facebook.com') || url.includes('fb.watch')) return 'facebook';
+                if (url.includes('tiktok.com')) return 'tiktok';
+                if (url.includes('pinterest.com') || url.includes('pin.it')) return 'pinterest';
+                return null;
+            }
+
+            function extractYouTubeId(url) {
+                const match = url.match(/^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=|shorts\/)([^#&?]*).*/);
+                return (match && match[2] && match[2].length === 11) ? match[2] : null;
+            }
+
+            function updateDetectedBadge(platformKey) {
+                if (!platformKey) {
+                    el.detectedBadge.classList.add('hidden');
+                    return;
+                }
+                const info = PLATFORM_DATA[platformKey];
+                el.detectedBadge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${info.badgeClass}`;
+                el.detectedBadge.textContent = `${info.name} ডিটেক্ট হয়েছে`;
+            }
+
+            // Settings Storage
+            function loadSettings() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_SETTINGS));
+                    if (saved && typeof saved === 'object') {
+                        settings = { ...defaultSettings, ...saved };
+                    }
+                } catch {
+                    settings = { ...defaultSettings };
+                }
+                syncSettingsUI();
+            }
+
+            function syncSettingsUI() {
+                el.autoDetectToggle.checked = Boolean(settings.autoDetectOnPaste);
+                el.demoModeToggle.checked = Boolean(settings.demoMode);
+                el.apiEndpointInput.value = settings.apiEndpoint || '';
+                el.apiKeyInput.value = settings.apiKey || '';
+
+                if (settings.demoMode) {
+                    el.modeBannerText.innerHTML = '<span class="font-semibold text-cyan-300">Demo Mode চালু আছে:</span> এখনই যেকোনো টেস্ট লিংকে ক্লিক করে প্রিভিউ, পারমিশন ও ফাইল সেভ ফ্লো পরীক্ষা করতে পারবেন।';
+                } else {
+                    const ep = settings.apiEndpoint ? settings.apiEndpoint : 'সেট করা হয়নি';
+                    el.modeBannerText.innerHTML = `<span class="font-semibold text-emerald-300">Live API Mode:</span> Endpoint — <span class="text-white">${ep}</span>`;
+                }
+            }
+
+            function saveSettingsFromUI() {
+                settings = {
+                    autoDetectOnPaste: el.autoDetectToggle.checked,
+                    demoMode: el.demoModeToggle.checked,
+                    apiEndpoint: el.apiEndpointInput.value.trim(),
+                    apiKey: el.apiKeyInput.value.trim()
+                };
+                localStorage.setItem(STORAGE_SETTINGS, JSON.stringify(settings));
+                syncSettingsUI();
+                el.settingsModal.classList.add('hidden');
+                showToast('সেটিংস সফলভাবে সেভ হয়েছে!', 'success');
+            }
+
+            // History Storage
+            function getHistory() {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(STORAGE_HISTORY));
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function addToHistory(entry) {
+                const list = getHistory();
+                list.unshift(entry);
+                localStorage.setItem(STORAGE_HISTORY, JSON.stringify(list.slice(0, 30)));
+                renderHistory();
+            }
+
+            function renderHistory() {
+                const list = getHistory();
+                if (list.length > 0) {
+                    el.historyBadge.textContent = String(list.length);
+                    el.historyBadge.classList.remove('hidden');
+                    el.clearHistoryBtn.classList.remove('hidden');
+                } else {
+                    el.historyBadge.classList.add('hidden');
+                    el.clearHistoryBtn.classList.add('hidden');
+                    el.historyList.innerHTML = '<div class="text-center py-12 text-gray-400 text-sm">এখনো কোনো ডাউনলোড হিস্ট্রি নেই।</div>';
+                    return;
+                }
+
+                el.historyList.innerHTML = '';
+                list.forEach((item) => {
+                    const card = document.createElement('div');
+                    card.className = 'flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10';
+
+                    const img = document.createElement('img');
+                    img.src = item.thumb || 'https://placehold.co/120x80/1e1b4b/e0e7ff?text=HD';
+                    img.alt = 'thumbnail';
+                    img.className = 'w-16 h-12 rounded-xl object-cover shrink-0 bg-black/40';
+                    img.addEventListener('error', () => {
+                        img.src = 'https://placehold.co/120x80/1e1b4b/e0e7ff?text=HD';
+                    });
+
+                    const info = document.createElement('div');
+                    info.className = 'flex-1 min-w-0';
+
+                    const title = document.createElement('p');
+                    title.className = 'text-xs sm:text-sm font-medium text-white truncate';
+                    title.textContent = item.title;
+
+                    const meta = document.createElement('p');
+                    meta.className = 'text-[11px] text-gray-400 mt-0.5 truncate';
+                    meta.textContent = `${item.platform} • ${item.quality} • ${item.date}`;
+
+                    info.appendChild(title);
+                    info.appendChild(meta);
+                    card.appendChild(img);
+                    card.appendChild(info);
+                    el.historyList.appendChild(card);
+                });
+            }
+
+            // Analyze & Preview
+            function startAnalysis(rawUrl) {
+                const url = (rawUrl || '').trim();
+                if (!url) {
+                    showToast('দয়া করে একটি ভিডিও বা ছবির লিংক দিন।', 'warn');
+                    el.urlInput.focus();
+                    return;
+                }
+
+                const platformKey = detectPlatform(url);
+                if (!platformKey) {
+                    updateDetectedBadge(null);
+                    showToast('YouTube, Facebook, TikTok বা Pinterest-এর সঠিক লিংক দিন।', 'warn');
+                    return;
+                }
+
+                clearTimeout(scanTimer);
+                updateDetectedBadge(platformKey);
+                el.previewCard.classList.add('hidden');
+                el.progressContainer.classList.add('hidden');
+                el.scanningCard.classList.remove('hidden');
+                el.scanningText.textContent = `${PLATFORM_DATA[platformKey].name} লিংক বিশ্লেষণ করা হচ্ছে...`;
+
+                scanTimer = setTimeout(() => {
+                    const data = PLATFORM_DATA[platformKey];
+                    const ytId = platformKey === 'youtube' ? extractYouTubeId(url) : null;
+
+                    currentMedia = {
+                        url,
+                        platformKey,
+                        platformName: data.name,
+                        ytId,
+                        thumb: ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : data.thumb,
+                        fallbackThumb: ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : data.thumb,
+                        title: data.title,
+                        description: data.description,
+                        hashtags: data.hashtags,
+                        duration: data.duration
+                    };
+
+                    isShowingPlayer = Boolean(ytId);
+                    el.scanningCard.classList.add('hidden');
+                    renderPreview();
+                    showToast(`${data.name} মিডিয়া প্রিভিউ প্রস্তুত!`, 'success');
+                }, 550);
+            }
+
+            function updateMediaDisplay() {
+                if (!currentMedia) return;
+                if (currentMedia.ytId) {
+                    el.togglePlayerBtn.classList.remove('hidden');
+                    if (isShowingPlayer) {
+                        el.previewThumb.classList.add('hidden');
+                        el.previewDuration.classList.add('hidden');
+                        el.previewVideoFrame.classList.remove('hidden');
+                        const embedUrl = `https://www.youtube.com/embed/${currentMedia.ytId}?rel=0`;
+                        if (el.previewVideoFrame.src !== embedUrl) {
+                            el.previewVideoFrame.src = embedUrl;
+                        }
+                        el.togglePlayerBtn.textContent = 'থাম্বনেইল';
+                    } else {
+                        el.previewVideoFrame.classList.add('hidden');
+                        el.previewThumb.classList.remove('hidden');
+                        el.previewDuration.classList.remove('hidden');
+                        el.togglePlayerBtn.textContent = 'ভিডিও প্লেয়ার';
+                    }
+                } else {
+                    el.togglePlayerBtn.classList.add('hidden');
+                    el.previewVideoFrame.classList.add('hidden');
+                    el.previewVideoFrame.src = '';
+                    el.previewThumb.classList.remove('hidden');
+                    el.previewDuration.classList.remove('hidden');
+                }
+            }
+
+            function renderQualityButtons() {
+                el.qualityContainer.innerHTML = '';
+                QUALITIES.forEach((q) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    const isActive = q === selectedQuality;
+                    btn.textContent = q;
+                    btn.className = isActive
+                        ? 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/25 border border-cyan-400 text-cyan-200 shadow-sm shadow-cyan-500/30 transition-all'
+                        : 'px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-all';
+                    btn.addEventListener('click', () => {
+                        selectedQuality = q;
+                        renderQualityButtons();
+                        el.downloadBtnText.textContent = `ডাউনলোড করুন (${selectedQuality})`;
+                    });
+                    el.qualityContainer.appendChild(btn);
+                });
+            }
+
+            function renderPreview() {
+                if (!currentMedia) return;
+
+                el.previewThumb.onerror = () => {
+                    if (el.previewThumb.src !== currentMedia.fallbackThumb) {
+                        el.previewThumb.src = currentMedia.fallbackThumb;
+                    } else {
+                        el.previewThumb.src = 'https://placehold.co/480x270/1e1b4b/e0e7ff?text=Media+Preview';
+                    }
+                };
+                el.previewThumb.src = currentMedia.thumb;
+                updateMediaDisplay();
+
+                el.previewPlatformTag.textContent = currentMedia.platformName;
+                el.previewDuration.textContent = currentMedia.duration;
+                el.previewTitle.textContent = currentMedia.title;
+                el.previewSubtitle.textContent = `${currentMedia.platformName} • হাই-রেজুলেশন ডাউনলোডের জন্য প্রস্তুত`;
+                el.previewDescription.textContent = currentMedia.description;
+
+                el.previewHashtags.innerHTML = '';
+                currentMedia.hashtags.forEach((tag) => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.textContent = tag;
+                    chip.className = 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-pink-500/15 hover:bg-pink-500/30 text-pink-200 border border-pink-500/30 transition-all active:scale-95';
+                    chip.addEventListener('click', () => copyText(tag, `${tag} কপি হয়েছে!`));
+                    el.previewHashtags.appendChild(chip);
+                });
+
+                renderQualityButtons();
+                el.downloadBtnText.textContent = `ডাউনলোড করুন (${selectedQuality})`;
+                el.progressContainer.classList.add('hidden');
+                el.progressBar.style.width = '0%';
+                el.previewCard.classList.remove('hidden');
+            }
+
+            // Build Safe File Name
+            function buildFileName(media, quality) {
+                const ext = quality === 'MP3' ? 'mp3' : (media.platformKey === 'pinterest' ? 'jpg' : 'mp4');
+                const safeBase = `${media.platformKey}_${Date.now()}`;
+                return `SnapVault_${safeBase}_${quality}.${ext}`;
+            }
+
+            // Save Blob via File System Access API with <a download> fallback
+            async function saveBlobToDevice(blob, fileName) {
+                if (typeof window.showSaveFilePicker === 'function') {
+                    try {
+                        const handle = await window.showSaveFilePicker({
+                            suggestedName: fileName
+                        });
+                        const writable = await handle.createWritable();
+                        await writable.write(blob);
+                        await writable.close();
+                        return 'picker';
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') {
+                            throw new Error('USER_ABORTED');
+                        }
+                    }
+                }
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                return 'fallback';
+            }
+
+            // Download Process after Permission Approval
+            async function executeDownload() {
+                el.permissionModal.classList.add('hidden');
+                if (!currentMedia || isDownloading) return;
+                isDownloading = true;
+
+                const fileName = buildFileName(currentMedia, selectedQuality);
+                el.progressContainer.classList.remove('hidden');
+                el.progressBar.style.width = '0%';
+                el.progressPercent.textContent = '0%';
+
+                try {
+                    let fileBlob = null;
+
+                    if (settings.demoMode) {
+                        el.progressStatus.textContent = 'ডেমো ফাইল প্রস্তুত হচ্ছে...';
+                        for (let p = 10; p <= 100; p += 15) {
+                            await new Promise((r) => setTimeout(r, 90));
+                            const pct = Math.min(p, 100);
+                            el.progressBar.style.width = `${pct}%`;
+                            el.progressPercent.textContent = `${pct}%`;
+                        }
+                        const content = [
+                            'SnapVault BD - Demo Download File',
+                            `File: ${fileName}`,
+                            `Platform: ${currentMedia.platformName}`,
+                            `Quality: ${selectedQuality}`,
+                            `Source URL: ${currentMedia.url}`,
+                            `Saved At: ${new Date().toLocaleString('bn-BD')}`
+                        ].join('\n');
+                        fileBlob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                    } else {
+                        if (!settings.apiEndpoint) {
+                            throw new Error('কোনো Custom API Endpoint সেট করা নেই। সেটিংসে গিয়ে URL দিন অথবা Demo Mode চালু করুন।');
+                        }
+
+                        el.progressStatus.textContent = 'API সার্ভার থেকে ফাইল আনা হচ্ছে...';
+                        el.progressBar.style.width = '40%';
+                        el.progressPercent.textContent = '40%';
+
+                        const headers = { 'Content-Type': 'application/json' };
+                        if (settings.apiKey) {
+                            headers.Authorization = `Bearer ${settings.apiKey}`;
+                        }
+
+                        const response = await fetch(settings.apiEndpoint, {
+                            method: 'POST',
+                            headers,
+                            body: JSON.stringify({
+                                url: currentMedia.url,
+                                quality: selectedQuality,
+                                platform: currentMedia.platformKey
+                            })
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`API ত্রুটি (HTTP ${response.status})`);
+                        }
+
+                        fileBlob = await response.blob();
+                        el.progressBar.style.width = '90%';
+                        el.progressPercent.textContent = '90%';
+                    }
+
+                    el.progressStatus.textContent = 'ডিভাইসে সেভ করা হচ্ছে...';
+                    const method = await saveBlobToDevice(fileBlob, fileName);
+
+                    el.progressBar.style.width = '100%';
+                    el.progressPercent.textContent = '100%';
+                    el.progressStatus.textContent = 'সেভ সম্পন্ন হয়েছে!';
+
+                    addToHistory({
+                        title: currentMedia.title,
+                        platform: currentMedia.platformName,
+                        quality: selectedQuality,
+                        thumb: currentMedia.thumb,
+                        date: new Date().toLocaleString('bn-BD', {
+                            day: '2-digit',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        })
+                    });
+
+                    showToast(
+                        method === 'picker'
+                            ? 'আপনার নির্বাচিত ফোল্ডারে ফাইলটি সেভ হয়েছে!'
+                            : 'ডাউনলোড শুরু হয়েছে! Downloads ফোল্ডারে সেভ হবে।',
+                        'success'
+                    );
+                } catch (err) {
+                    if (err && err.message === 'USER_ABORTED') {
+                        el.progressStatus.textContent = 'সেভ করা বাতিল হয়েছে।';
+                        showToast('আপনি ফাইল সেভ করার অনুমতি বাতিল করেছেন।', 'warn');
+                    } else {
+                        el.progressStatus.textContent = 'ডাউনলোড ব্যর্থ হয়েছে।';
+                        showToast(`সমস্যা: ${err.message || 'ফাইল সেভ করা যায়নি'}`, 'error');
+                    }
+                } finally {
+                    isDownloading = false;
+                }
+            }
+
+            // Event Listeners
+            el.urlInput.addEventListener('input', () => {
+                const val = el.urlInput.value.trim();
+                el.clearBtn.classList.toggle('hidden', !val);
+                const platform = detectPlatform(val);
+                updateDetectedBadge(platform);
+            });
+
+            el.urlInput.addEventListener('paste', () => {
+                setTimeout(() => {
+                    const val = el.urlInput.value.trim();
+                    el.clearBtn.classList.toggle('hidden', !val);
+                    if (settings.autoDetectOnPaste && val) {
+                        startAnalysis(val);
+                    }
+                }, 40);
+            });
+
+            el.clearBtn.addEventListener('click', () => {
+                el.urlInput.value = '';
+                el.clearBtn.classList.add('hidden');
+                updateDetectedBadge(null);
+                el.scanningCard.classList.add('hidden');
+                el.previewCard.classList.add('hidden');
+                el.previewVideoFrame.src = '';
+                currentMedia = null;
+                showToast('ইনপুট পরিষ্কার করা হয়েছে।', 'info');
+            });
+
+            el.pasteBtn.addEventListener('click', async () => {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.readText) {
+                        const text = await navigator.clipboard.readText();
+                        if (text && text.trim()) {
+                            el.urlInput.value = text.trim();
+                            el.clearBtn.classList.remove('hidden');
+                            showToast('ক্লিপবোর্ড থেকে লিংক পেস্ট হয়েছে!', 'success');
+                            if (settings.autoDetectOnPaste) {
+                                startAnalysis(text.trim());
+                            }
+                            return;
+                        }
+                    }
+                    throw new Error('Clipboard blocked');
+                } catch {
+                    el.urlInput.focus();
+                    showToast('ব্রাউজার ক্লিপবোর্ড ব্লক করেছে — ইনপুট বক্সে Ctrl+V বা লং-প্রেস করে Paste করুন।', 'warn');
+                }
+            });
+
+            el.analyzeBtn.addEventListener('click', () => startAnalysis(el.urlInput.value));
+
+            document.querySelectorAll('.sample-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const key = chip.getAttribute('data-sample');
+                    const sample = PLATFORM_DATA[key];
+                    if (!sample) return;
+                    el.urlInput.value = sample.sampleUrl;
+                    el.clearBtn.classList.remove('hidden');
+                    startAnalysis(sample.sampleUrl);
+                });
+            });
+
+            el.togglePlayerBtn.addEventListener('click', () => {
+                if (!currentMedia || !currentMedia.ytId) return;
+                isShowingPlayer = !isShowingPlayer;
+                updateMediaDisplay();
+            });
+
+            el.copyTitleBtn.addEventListener('click', () => {
+                if (currentMedia) copyText(currentMedia.title, 'টাইটেল কপি হয়েছে!');
+            });
+
+            el.copyDescBtn.addEventListener('click', () => {
+                if (currentMedia) copyText(currentMedia.description, 'ডেসক্রিপশন কপি হয়েছে!');
+            });
+
+            el.copyHashtagsBtn.addEventListener('click', () => {
+                if (currentMedia) copyText(currentMedia.hashtags.join(' '), 'সব হ্যাশট্যাগ কপি হয়েছে!');
+            });
+
+            el.downloadBtn.addEventListener('click', () => {
+                if (!currentMedia) {
+                    showToast('প্রথমে একটি লিংক বিশ্লেষণ করুন।', 'warn');
+                    return;
+                }
+                el.modalFileName.textContent = buildFileName(currentMedia, selectedQuality);
+                el.modalPlatform.textContent = currentMedia.platformName;
+                el.modalQuality.textContent = selectedQuality;
+                el.permissionModal.classList.remove('hidden');
+            });
+
+            el.cancelPermissionBtn.addEventListener('click', () => {
+                el.permissionModal.classList.add('hidden');
+            });
+
+            el.confirmPermissionBtn.addEventListener('click', executeDownload);
+
+            el.openSettingsBtn.addEventListener('click', () => {
+                syncSettingsUI();
+                el.settingsModal.classList.remove('hidden');
+            });
+
+            el.closeSettingsBtn.addEventListener('click', () => {
+                el.settingsModal.classList.add('hidden');
+            });
+
+            el.settingsModal.addEventListener('click', (e) => {
+                if (e.target === el.settingsModal) el.settingsModal.classList.add('hidden');
+            });
+
+            el.saveSettingsBtn.addEventListener('click', saveSettingsFromUI);
+
+            el.openHistoryBtn.addEventListener('click', () => {
+                renderHistory();
+                el.historyOverlay.classList.remove('hidden');
+            });
+
+            el.closeHistoryBtn.addEventListener('click', () => {
+                el.historyOverlay.classList.add('hidden');
+            });
+
+            el.historyOverlay.addEventListener('click', (e) => {
+                if (e.target === el.historyOverlay) el.historyOverlay.classList.add('hidden');
+            });
+
+            el.clearHistoryBtn.addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_HISTORY);
+                renderHistory();
+                showToast('সব ডাউনলোড হিস্ট্রি মুছে ফেলা হয়েছে।', 'info');
+            });
+
+            // Initialize
+            loadSettings();
+            renderHistory();
+        })();
+    </script>
+</body>
+</html>
+```
